@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ironclad Construction | All-In-One</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <style>
+        /* Custom CSS */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .nav-item {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #ea580c;
+            transition: width 0.3s ease;
+        }
+
+        .nav-item:hover::after {
+            width: 100%;
+        }
+
+        .hero-zoom img {
+            animation: slowZoom 20s infinite alternate linear;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .service-card, .workflow-step {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .workflow-step:hover {
+            transform: translateY(-5px);
+            border-top: 4px solid #ea580c;
+        }
+
+        .service-row img {
+            transition: filter 0.5s ease;
+            filter: grayscale(20%);
+        }
+
+        .service-row:hover img {
+            filter: grayscale(0%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-orange-600 tracking-tighter logo">
+                <i class="fas fa-hard-hat mr-2"></i>IRONCLAD
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#home" class="nav-item">Home</a>
+                <a href="#services" class="nav-item">Services</a>
+                <a href="#workflow" class="nav-item">Our Process</a>
+                <a href="#contact" class="nav-item">Contact</a>
+            </div>
+            <button id="cta-button" class="bg-orange-600 text-white px-6 py-2 rounded-md font-bold hover:bg-orange-700 transition transform hover:scale-105">
+                Get a Quote
+            </button>
+        </div>
+    </nav>
+
+    <header id="home" class="relative h-[600px] flex items-center text-white overflow-hidden">
+        <div class="absolute inset-0 z-0 hero-zoom">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=2070" 
+                 alt="Construction site" class="w-full h-full object-cover brightness-50">
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 hero-content">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4">Foundation of <br><span class="text-orange-500">Excellence.</span></h1>
+            <p class="text-xl mb-8 max-w-2xl text-gray-200">Building the infrastructure of tomorrow with precision and integrity.</p>
+            <a href="#services" class="bg-orange-600 hover:bg-orange-700 px-8 py-3 rounded font-bold text-lg transition inline-block">View Services</a>
+        </div>
+    </header>
+
+    <section id="services" class="py-20 max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl font-bold mb-4">Our Expertise</h2>
+            <div class="h-1 w-20 bg-orange-600 mx-auto"></div>
+        </div>
+
+        <div class="grid gap-20">
+            <div class="flex flex-col md:flex-row gap-12 items-center service-row">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=800" alt="Commercial Construction" class="rounded-lg shadow-2xl">
+                </div>
+                <div class="md:w-1/2">
+                    <span class="text-orange-600 font-bold tracking-widest uppercase">01. Commercial</span>
+                    <h2 class="text-4xl font-bold mt-2 mb-6">Industrial Development</h2>
+                    <p class="text-gray-600 text-lg mb-6">We provide full-scale construction for corporate offices and warehouses, ensuring safety and efficiency at every level.</p>
+                    <ul class="space-y-3 font-semibold text-gray-700">
+                        <li><i class="fas fa-check text-orange-600 mr-2"></i> Structural Engineering</li>
+                        <li><i class="fas fa-check text-orange-600 mr-2"></i> Project Management</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row-reverse gap-12 items-center service-row">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800" alt="Residential Construction" class="rounded-lg shadow-2xl">
+                </div>
+                <div class="md:w-1/2">
+                    <span class="text-orange-600 font-bold tracking-widest uppercase">02. Residential</span>
+                    <h2 class="text-4xl font-bold mt-2 mb-6">Custom Home Building</h2>
+                    <p class="text-gray-600 text-lg mb-6">We turn blueprints into homes. Our residential team focuses on luxury finishes and sustainable building materials.</p>
+                    <ul class="space-y-3 font-semibold text-gray-700">
+                        <li><i class="fas fa-check text-orange-600 mr-2"></i> Interior Architecture</li>
+                        <li><i class="fas fa-check text-orange-600 mr-2"></i> Green Building Tech</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow" class="bg-gray-100 py-20 px-4">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-3xl font-bold">Our Project Workflow</h2>
+            <p class="text-gray-500 mt-2">A transparent path from start to finish</p>
+        </div>
+        
+        
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+            <div class="workflow-step bg-white p-6 rounded shadow-lg text-center">
+                <div class="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-bold">1</div>
+                <h4 class="font-bold mb-2">Planning</h4>
+                <p class="text-sm text-gray-500">Scope and budget definition.</p>
+            </div>
+            <div class="workflow-step bg-white p-6 rounded shadow-lg text-center">
+                <div class="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-bold">2</div>
+                <h4 class="font-bold mb-2">Design</h4>
+                <p class="text-sm text-gray-500">Blueprints and 3D modeling.</p>
+            </div>
+            <div class="workflow-step bg-white p-6 rounded shadow-lg text-center">
+                <div class="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-bold">3</div>
+                <h4 class="font-bold mb-2">Build</h4>
+                <p class="text-sm text-gray-500">Precision execution on-site.</p>
+            </div>
+            <div class="workflow-step bg-white p-6 rounded shadow-lg text-center">
+                <div class="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-bold">4</div>
+                <h4 class="font-bold mb-2">Delivery</h4>
+                <p class="text-sm text-gray-500">Final inspection and handover.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-gray-900 text-gray-400 py-12 text-center">
+        <div class="mb-6">
+            <div class="text-2xl font-bold text-white mb-4"><i class="fas fa-hard-hat mr-2"></i>IRONCLAD</div>
+            <p>123 Construction Way, Builder City, ST 90210</p>
+            <p>Email: contact@ironcladbuild.com | Tel: (555) 000-1234</p>
+        </div>
+        <p class="text-sm">&copy; 2026 Ironclad Construction Group. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Initialize ScrollReveal
+        const sr = ScrollReveal({
+            origin: 'bottom',
+            distance: '60px',
+            duration: 1000,
+            delay: 200,
+            reset: false 
+        });
+
+        // Animations
+        sr.reveal('.logo', { origin: 'top', delay: 100 });
+        sr.reveal('.hero-content', { origin: 'left', delay: 300 });
+        sr.reveal('.reveal', { delay: 200 });
+        sr.reveal('.service-row', { interval: 300, distance: '80px' });
+        sr.reveal('.workflow-step', { interval: 150, origin: 'right' });
+
+        // Button Logic
+        const quoteBtn = document.getElementById('cta-button');
+        quoteBtn.addEventListener('click', () => {
+            const email = prompt("Please enter your email for a follow-up:");
+            if(email) {
+                quoteBtn.innerText = "Check your email!";
+                quoteBtn.classList.replace('bg-orange-600', 'bg-green-600');
+            }
+        });
+    </script>
+</body>
+</html>
